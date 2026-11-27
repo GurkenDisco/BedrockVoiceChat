@@ -1,0 +1,14 @@
+{
+  "name": "bedrock-voice-chat-relay",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-23",
+  "workers_dev": true,
+  "assets": {"directory": "./public", "binding": "ASSETS", "run_worker_first": true},
+  "durable_objects": {"bindings": [{"name": "SERVERS", "class_name": "VoiceServer"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["VoiceServer"]}],
+  "ratelimits": [
+    {"name": "SYNC_LIMIT", "namespace_id": "6927301", "simple": {"limit": 240, "period": 10}},
+    {"name": "PAIR_LIMIT", "namespace_id": "6927302", "simple": {"limit": 25, "period": 10}},
+    {"name": "DOWNLOAD_LIMIT", "namespace_id": "6927303", "simple": {"limit": 30, "period": 60}}
+  ]
+}

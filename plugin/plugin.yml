@@ -1,0 +1,16 @@
+name: BedrockVoiceChat
+main: BedrockVoiceChat\VoicePlugin
+version: 4.8.2
+api: 5.0.0
+author: GurkenDisco
+description: Sprachchat mit Positionsabgleich und privaten Gruppen
+commands:
+  voice:
+    description: Öffnet den Sprachchat
+    usage: "/voice"
+    permission: bedrockvoicechat.use
+permissions:
+  bedrockvoicechat.diagnostics:
+    default: op
+  bedrockvoicechat.use:
+    default: true

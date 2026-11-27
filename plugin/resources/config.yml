@@ -1,0 +1,9 @@
+project-version: 4.8.2
+relay-url: "https://bedrock-voice-chat-relay.keysturm.workers.dev"
+diagnostic-pairing: false
+
+# Hörweite in Blöcken, gemessen zwischen Sprecher und Zuhörer.
+ranges:
+  whisper: 8
+  normal: 32
+  shout: 64
