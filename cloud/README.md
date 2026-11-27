@@ -2,11 +2,7 @@
 
 Das Plugin läuft eigenständig. Dieser optionale Worker verteilt die PHAR und stellt eine Schnittstelle für spätere Audioclients bereit. Das Downloadpaket enthält das Serverplugin. Bedrock selbst stellt dem Plugin keinen Zugriff auf das Mikrofon zur Verfügung.
 
-## Betrieb und lokaler Test
-
-Node.js 24 LTS und npm installieren. Im Verzeichnis dieser Datei `npm ci` und `npm test` ausführen. Der Integrationstest startet Wrangler und workerd ausschließlich auf der Loopback-Adresse mit temporärem SQLite-Speicher. `npm run dev` startet den Dienst zur Entwicklung. `npm run build` erstellt ein lokales Deployment-Bundle.
-
-Für eine bereits veröffentlichte eigene Instanz lässt sich derselbe Test mit der Umgebungsvariablen `VOICE_TEST_ORIGIN` ausführen. Der Wert ist die vollständige HTTPS-Adresse ohne abschließenden Schrägstrich. In diesem Modus verwendet `npm test` zwei neu erzeugte Installationsidentitäten und echte WSS-Verbindungen zum angegebenen Worker.
+## Betrieb
 
 Für eine eigene Veröffentlichung die fertige PHAR unter `public/downloads/BedrockVoiceChat.phar` ablegen und den Worker im vorgesehenen Cloudflare-Konto mit Wrangler veröffentlichen. Der Download liegt dann unter `/downloads/BedrockVoiceChat.phar`. Die tatsächliche HTTPS-Adresse des Workers als Relay-Endpunkt im Plugin konfigurieren. Die Bindings in `wrangler.jsonc` umfassen Workers Static Assets, drei Rate Limiter und eine SQLite-basierte Durable-Object-Klasse. Ein Deployment oder Neustart kann aktive Sprachverbindungen trennen.
 

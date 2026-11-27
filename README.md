@@ -1,5 +1,7 @@
 # Bedrock Voice Chat
 
+Minecraft Bedrock (protokollkompatibel): 1.26.30, 1.26.60, 1.26.61, 1.26.62, 1.26.65, 1.26.66
+
 **Version 4.8.2 · Autor: GurkenDisco**
 
 Mit `/voice` verwalten Bedrock-Spieler auf einem PocketMine-MP- oder Altay-Server ihre Gruppen, ihren Sprachmodus und die Lautstärke einzelner Mitspieler. Alle Bedienelemente erscheinen im Spiel. Spieler brauchen dafür keine zusätzliche Software.
@@ -47,14 +49,3 @@ Die Einstellung `diagnostic-pairing` ist standardmäßig ausgeschaltet. In diese
 - **Gruppen.** Erstelle mit einem zweiten Spieler eine passwortgeschützte Gruppe. Prüfe den Beitritt mit falschem und anschließend mit richtigem Passwort. Unter `/voice group` stehen die aktuellen Mitglieder.
 - **Lautstärke.** Stelle unter `/voice volume` für einen Mitspieler 35 Prozent ein. Öffne den Regler nach einem erneuten Login und kontrolliere den gespeicherten Wert. Jeder Zuhörer hat seine eigene Einstellung.
 - **Der Befehl fehlt.** Prüfe die Startmeldung der PHAR und die Serverversion. Bei verweigertem Zugriff prüfe die Xbox-Anmeldung und `bedrockvoicechat.use`.
-
-## Aus Quellen bauen
-
-Für den Build wird PHP mit aktivierter Phar-Erweiterung benötigt. Im Projektverzeichnis ausführen.
-
-```sh
-php -d phar.readonly=0 plugin/build.php BedrockVoiceChat.phar
-php tests/plugin_integration.php
-```
-
-Der PHP-Test verwendet die produktiven Plugin-Klassen mit simulierten PocketMine-Spielern und getrennten Datenverzeichnissen. Er prüft Formulare, Berechtigungen, Gruppen, individuelle Lautstärken und Statusanzeigen. [Versionsverlauf](CHANGELOG.md)
